@@ -1,0 +1,551 @@
+:root {
+  --blue-color: #0075ff;
+  --blue-alt-color: #0d69d5;
+  --education-color: #0075ff;
+  --education-alt-color: #0d69d5;
+  --game-color: #ff4500;
+  --game-alt-color: #f49e0b;
+  --game-alt1-color: #fed8b1;
+  --sport-color: #f44336;
+  --sport-alt-color: #ff6347;
+  --brown-color: brown;
+  --lightblue-color: lightblue;
+  --lightgreen-color: lightgreen;
+  --lime-color: lime;
+  --green-color: #22c55e;
+  --aiTools-color: #4b0082;
+  --aiTools-alt-color: #e6e6fa;
+  --arabic-color: #8b4513;
+  --arabic-alt-color: #fff8dc;
+  --book-color: #dff0d8;
+  --book-alt-color: #008000;
+  --security-color: #ffe6e6;
+  --security-alt-color: #ff0000;
+  --text-color: #333333;
+  --purple-color: purple;
+  --grey-color: #888;
+}
+body {
+  font-family: "Open Sans", sans-serif;
+  margin: 0;
+}
+* {
+  box-sizing: border-box;
+}
+*:focus {
+  outline: none;
+}
+a {
+  text-decoration: none;
+}
+ul {
+  list-style: none;
+  padding: 0;
+}
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background-color: white;
+}
+::-webkit-scrollbar-thumb {
+  background-color: var(--blue-color);
+}
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--blue-alt-color);
+}
+.btn-shape {
+  padding: 4px 10px;
+  border-radius: 6px;
+}
+.page {
+  background-color: #f0f2f5;
+  min-height: 100vh;
+}
+
+/* Start Content */
+.up {
+  position: fixed;
+  z-index: 100;
+  bottom: 15px;
+  right: -30px;
+  background-color: var(--blue-color);
+  color: white;
+  padding: 5px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: 0.2s;
+  width: 30px;
+  text-align: center;
+}
+.show-up {
+  right: 5px;
+}
+.content {
+  overflow: hidden;
+}
+.head {
+  box-shadow: 0 0 3px var(--blue-color);
+}
+.icons img {
+  width: 60px;
+  height: 32px;
+}
+.wrapper {
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  margin-bottom: 20px;
+}
+nav div div:nth-child(3) {
+  flex-direction: row-reverse !important;
+  margin-right: 10% !important;
+}
+@media (max-width: 991px) {
+  nav div div:nth-child(3) {
+    flex-direction: column !important;
+    margin-right: 0 !important;
+  }
+}
+@media (max-width: 767px) {
+  .wrapper {
+    grid-template-columns: minmax(200px, 1fr);
+    gap: 10px;
+  }
+}
+.welcome {
+  height: 450px;
+}
+.welcome .text {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+}
+.welcome span {
+  color: var(--blue-color);
+}
+.welcome .text p {
+  max-width: 500px;
+}
+/* End Content */
+
+/* Start Section */
+.main-title {
+  margin: 30px auto 0;
+  border: 2px solid black;
+  padding: 10px 20px;
+  font-size: 30px;
+  width: fit-content;
+  position: relative;
+  z-index: 1;
+  text-transform: uppercase;
+  transition: 0.3s;
+  border-radius: 10px;
+}
+.main-title::after,
+.main-title::before {
+  content: "";
+  width: 12px;
+  height: 12px;
+  background-color: var(--blue-color);
+  position: absolute;
+  border-radius: 50%;
+  top: 50%;
+  transform: translateY(-50%);
+}
+.games::after,
+.games::before {
+  content: "";
+  width: 12px;
+  height: 12px;
+  background-color: var(--game-alt-color);
+  position: absolute;
+  border-radius: 50%;
+  top: 50%;
+  transform: translateY(-50%);
+}
+.religious::after,
+.religious::before {
+  content: "";
+  width: 12px;
+  height: 12px;
+  background-color: var(--book-alt-color);
+  position: absolute;
+  border-radius: 50%;
+  top: 50%;
+  transform: translateY(-50%);
+}
+.arabic::after,
+.arabic::before {
+  content: "";
+  width: 12px;
+  height: 12px;
+  background-color: var(--arabic-color);
+  position: absolute;
+  border-radius: 50%;
+  top: 50%;
+  transform: translateY(-50%);
+}
+.books::after,
+.books::before {
+  content: "";
+  width: 12px;
+  height: 12px;
+  background-color: var(--green-color);
+  position: absolute;
+  border-radius: 50%;
+  top: 50%;
+  transform: translateY(-50%);
+}
+.sports::after,
+.sports::before {
+  content: "";
+  width: 12px;
+  height: 12px;
+  background-color: var(--green-color);
+  position: absolute;
+  border-radius: 50%;
+  top: 50%;
+  transform: translateY(-50%);
+}
+.downloads::after,
+.downloads::before {
+  content: "";
+  width: 12px;
+  height: 12px;
+  background-color: var(--game-color);
+  position: absolute;
+  border-radius: 50%;
+  top: 50%;
+  transform: translateY(-50%);
+}
+.investment::after,
+.investment::before {
+  content: "";
+  width: 12px;
+  height: 12px;
+  background-color: var(--text-color);
+  position: absolute;
+  border-radius: 50%;
+  top: 50%;
+  transform: translateY(-50%);
+}
+.security::after,
+.security::before {
+  content: "";
+  width: 12px;
+  height: 12px;
+  background-color: var(--security-alt-color);
+  position: absolute;
+  border-radius: 50%;
+  top: 50%;
+  transform: translateY(-50%);
+}
+.artificial::after,
+.artificial::before {
+  content: "";
+  width: 12px;
+  height: 12px;
+  background-color: var(--aiTools-color);
+  position: absolute;
+  border-radius: 50%;
+  top: 50%;
+  transform: translateY(-50%);
+}
+.movies::after,
+.movies::before {
+  content: "";
+  width: 12px;
+  height: 12px;
+  background-color: var(--grey-color);
+  position: absolute;
+  border-radius: 50%;
+  top: 50%;
+  transform: translateY(-50%);
+}
+.main-title::after {
+  right: -30px;
+}
+.main-title::before {
+  left: -30px;
+}
+.main-title:hover {
+  color: white;
+  border: 2px solid white;
+  transition-delay: 0.5s;
+}
+.main-title:hover::before {
+  z-index: -1;
+  animation: left-move 0.5s linear forwards;
+}
+.main-title:hover::after {
+  z-index: -1;
+  animation: right-move 0.5s linear forwards;
+}
+.section-menu {
+  box-shadow: 1px 2px 3px var(--education-color);
+}
+.sections {
+  position: relative;
+  margin: 50px 0;
+  padding: 10px 0;
+}
+.sections p {
+  max-width: 400px;
+  margin-left: auto;
+  margin-right: auto;
+  color: var(--text-color);
+}
+.sections h2 {
+  letter-spacing: -2px;
+}
+.section-par button {
+  margin: 0 10px;
+}
+.section img {
+  width: 300px;
+  height: 250px;
+}
+.section button {
+  width: 80px;
+}
+.visit {
+    color: white !important;
+}
+.edu .visit {
+    background-color: var(--education-color);
+}
+.arb .visit {
+    background-color: var(--arabic-color);
+}
+.reg .visit {
+    background-color: var(--book-alt-color);
+}
+.book .visit {
+    background-color: var(--green-color);
+}
+.sport .visit {
+    background-color: var(--sport-color);
+}
+.download .visit {
+    background-color: var(--game-color);
+}
+.blue .visit {
+    background-color: var(--blue-color);
+}
+.invst .visit {
+    background-color: var(--text-color);
+}
+.safety .visit {
+    background-color: var(--security-alt-color);
+}
+.game .visit {
+    background-color: var(--game-alt-color);
+}
+.ai .visit {
+    background-color: var(--aiTools-color);
+}
+.mov .visit {
+    background-color: var(--grey-color);
+}
+.edu:hover .visit {
+    background-color: var(--education-alt-color);
+}
+.arb:hover .visit {
+    background-color: var(--arabic-alt-color);
+    color: var(--arabic-color) !important;
+}
+.reg:hover .visit {
+    background-color: var(--book-color);
+    color: var(--book-alt-color) !important;
+}
+.book:hover .visit {
+    background-color: var(--lightgreen-color);
+}
+.sport:hover .visit {
+    background-color: var(--sport-alt-color);
+}
+.download:hover .visit {
+    background-color: var(--game-alt-color);
+}
+.blue:hover .visit {
+    background-color: var(--blue-alt-color);
+}
+.invst:hover .visit {
+    background-color: var(--grey-color);
+}
+.safety:hover .visit {
+    background-color: var(--security-color);
+    color: var(--security-alt-color) !important;
+}
+.game:hover .visit {
+    background-color: var(--game-color);
+}
+.ai:hover .visit {
+    background-color: var(--aiTools-alt-color);
+    color: var(--aiTools-color) !important;
+}
+.mov:hover .visit {
+    background-color: var(--text-color);
+}
+
+/* End Section */
+/* Start Footer */
+.footer {
+  background-color: #191919;
+  padding: 30px 0 0;
+}
+.footer .box-icon {
+  display: flex;
+  margin: auto;
+  align-items: center;
+  flex-direction: column;
+}
+.footer .container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 40px;
+}
+.footer .box h3 {
+  color: white;
+  font-size: 50px;
+  margin: 0 0 20px;
+}
+.footer .box .social {
+  display: flex;
+}
+.footer .box .social li {
+  margin-right: 10px;
+}
+.footer .box .social li a {
+  background-color: #313131;
+  color: #b9b9b9;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  width: 50px;
+  height: 50px;
+  font-size: 20px;
+  transition: 0.3s;
+}
+.footer .box .social .facebook:hover {
+  background-color: #1877f2;
+}
+.footer .box .social .twitter:hover {
+  background-color: #1da1f2;
+}
+.footer .box .social .youtube:hover {
+  background-color: #ff0000;
+}
+.footer .box .text {
+  line-height: 2;
+  color: #b9b9b9;
+}
+.footer .box .links li {
+  padding: 15px 0;
+  transition: 0.3s;
+}
+.footer .box .links li:not(:last-child) {
+  border-bottom: 1px solid #444;
+}
+.footer .box .links li:hover {
+  padding-left: 10px;
+}
+.footer .box .links li:hover a {
+  color: white;
+}
+.footer .box .links li a {
+  color: #b9b9b9;
+  transition: 0.3s;
+}
+.footer .box .links li a::before {
+  font-family: "Font Awesome 5 Free";
+  content: "\f101";
+  font-weight: 900;
+  margin-right: 10px;
+  color: var(--blue-color);
+}
+.footer .box .line {
+  display: flex;
+  align-items: center;
+  color: #b9b9b9;
+  margin-bottom: 30px;
+  margin-top: 30px;
+}
+.footer .box .line i {
+  font-size: 25px;
+  color: var(--blue-color);
+  margin-right: 10px;
+}
+.footer .box .line svg {
+  font-size: 25px;
+  color: var(--blue-color);
+  margin-right: 10px;
+}
+.footer .box .line .info {
+  line-height: 1.7;
+  flex: 1;
+}
+.footer .box .line .info {
+  display: block;
+}
+.footer .footer-gallery img {
+  width: 78px;
+  border: 3px solid white;
+  margin: 2px;
+}
+.footer .copyright {
+  padding: 25px 0;
+  text-align: center;
+  color: white;
+  margin: 0;
+  border-top: 1px solid #444;
+}
+.footer .copyright span {
+  color: var(--blue-color);
+  font-weight: bold;
+}
+/* End Footer */
+/* Start Media */
+/* @media (min-width: 767px) {
+
+} */
+/* @media (min-width: 768px) {
+
+} */
+/* @media (max-width: 767px) {
+
+} */
+/* End Media */
+
+/* Start Animation */
+
+@keyframes left-move {
+  50% {
+    left: 0;
+    width: 12px;
+    height: 12px;
+    border-radius: 10px;
+  }
+  100% {
+    left: 0;
+    border-radius: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 10px;
+  }
+}
+@keyframes right-move {
+  50% {
+    right: 0;
+    width: 12px;
+    height: 12px;
+    border-radius: 10px;
+  }
+  100% {
+    right: 0;
+    border-radius: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 10px;
+  }
+}
