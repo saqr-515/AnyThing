@@ -9,7 +9,7 @@ interface DownloadItem {
   img: string;
   category: string;
   rating: number;
-  type: 'exe' | 'zip' | 'pdf' | 'apk';
+  type: 'exe' | 'zip' | 'pdf' | 'apk' | 'ttf';
 }
 
 interface DownloadCategory {
@@ -44,6 +44,26 @@ const Download: React.FC = () => {
         { id: 607, title: "TikTok", version: "32.1", size: "92 MB", img: "https://upload.wikimedia.org/wikipedia/en/a/a9/TikTok_logo.svg", category: "Entertainment", rating: 4.5, type: 'apk' },
         { id: 608, title: "Instagram", version: "311.0", size: "55 MB", img: "https://upload.wikimedia.org/wikipedia/commons/e/e7/Instagram_logo_2016.svg", category: "Social", rating: 4.7, type: 'apk' }
       ]
+    },
+    {
+      id: 'design',
+      title: "Design & Creative Assets",
+      items: [
+        { id: 609, title: "Montserrat Font", version: "2.0", size: "1.5 MB", img: "https://upload.wikimedia.org/wikipedia/commons/a/ac/Typography_Placeholder.svg", category: "Fonts", rating: 5, type: 'ttf' },
+        { id: 610, title: "Photoshop Brushes", version: "2024", size: "210 MB", img: "https://upload.wikimedia.org/wikipedia/commons/a/af/Adobe_Photoshop_CC_icon.svg", category: "Add-ons", rating: 4.8, type: 'zip' },
+        { id: 611, title: "UI Icons Pack", version: "1.0", size: "12 MB", img: "https://cdn-icons-png.flaticon.com/512/126/126493.png", category: "Graphics", rating: 4.9, type: 'zip' },
+        { id: 612, title: "Figma Templates", version: "Pro", size: "5 MB", img: "https://upload.wikimedia.org/wikipedia/commons/3/33/Figma-logo.svg", category: "Design", rating: 4.7, type: 'zip' }
+      ]
+    },
+    {
+      id: 'resources',
+      title: "Learning & Documentation",
+      items: [
+        { id: 613, title: "React Cheat Sheet", version: "2024", size: "450 KB", img: "https://upload.wikimedia.org/wikipedia/commons/a/a7/React-icon.svg", category: "Guides", rating: 5, type: 'pdf' },
+        { id: 614, title: "Python Hand Book", version: "3rd Ed", size: "4.2 MB", img: "https://upload.wikimedia.org/wikipedia/commons/c/c3/Python-logo-notext.svg", category: "Books", rating: 4.9, type: 'pdf' },
+        { id: 615, title: "SEO Guide 2024", version: "v1", size: "2.1 MB", img: "https://cdn-icons-png.flaticon.com/512/2620/2620653.png", category: "Marketing", rating: 4.6, type: 'pdf' },
+        { id: 616, title: "SQL Mastery PDF", version: "v2", size: "3.5 MB", img: "https://upload.wikimedia.org/wikipedia/commons/8/87/Sql_data_base_with_logo.png", category: "Database", rating: 4.8, type: 'pdf' }
+      ]
     }
   ];
 
@@ -64,9 +84,12 @@ const Download: React.FC = () => {
     : [];
 
   const renderDownloadCard = (item: DownloadItem) => (
-    <div key={item.id} className="bg-white rounded-2xl p-6 text-center shadow-md hover:shadow-xl transition-all duration-300 relative group border border-gray-100">
+    <div key={item.id} className="bg-white rounded-2xl p-6 text-center shadow-md hover:shadow-xl transition-all duration-300 relative group border border-gray-100 flex flex-column items-center">
       <div className="absolute top-4 left-4">
-        <span className={`text-[10px] font-bold px-2 py-1 rounded uppercase ${item.type === 'exe' ? 'bg-blue-100 text-blue-600' : 'bg-green-100 text-green-600'}`}>
+        <span className={`text-[10px] font-bold px-2 py-1 rounded uppercase 
+          ${item.type === 'exe' ? 'bg-blue-100 text-blue-600' : 
+            item.type === 'pdf' ? 'bg-red-100 text-red-600' : 
+            item.type === 'apk' ? 'bg-green-100 text-green-600' : 'bg-purple-100 text-purple-600'}`}>
           {item.type}
         </span>
       </div>
@@ -74,7 +97,7 @@ const Download: React.FC = () => {
         className={`fa-solid fa-heart absolute top-4 right-4 text-xl cursor-pointer transition-colors z-10 ${favorites.includes(item.id) ? 'text-red-500' : 'text-gray-300 hover:text-red-300'}`}
         onClick={() => toggleFavorite(item.id)}
       ></i>
-      <div className="overflow-hidden rounded-xl mb-4 h-24 w-24 mx-auto flex items-center justify-center bg-gray-50 p-3">
+      <div className="overflow-hidden rounded-xl mb-4 h-24 w-24 flex items-center justify-center bg-gray-50 p-3">
         <img 
           src={item.img} 
           alt={item.title} 
@@ -82,7 +105,7 @@ const Download: React.FC = () => {
         />
       </div>
       <h3 className="text-lg font-bold text-gray-800 mb-1">{item.title}</h3>
-      <p className="text-gray-400 text-xs mb-3">Version {item.version} • {item.size}</p>
+      <p className="text-gray-400 text-xs mb-3">{item.category} • {item.size}</p>
       
       <div className="flex justify-center space-x-1 text-sm mb-4">
         {[1, 2, 3, 4, 5].map(star => (
@@ -90,13 +113,13 @@ const Download: React.FC = () => {
         ))}
       </div>
 
-      <div className="flex gap-2">
+      <div className="flex gap-2 w-full mt-auto">
         <Link 
           to={`/details/download/${item.id}`}
-          state={{ item: { ...item, desc: `Download the latest official version of ${item.title}. Safe, fast, and verified by SAQR-World.` } }}
+          state={{ item: { ...item, desc: `Official resource: ${item.title}. Category: ${item.category}. Type: ${item.type.toUpperCase()}. High speed download from SAQR-World servers.` } }}
           className="flex-1 bg-gray-100 text-gray-700 px-3 py-2 rounded-xl hover:bg-gray-200 transition-colors text-xs font-bold"
         >
-          Details
+          Info
         </Link>
         <button className="flex-1 bg-blue-600 text-white px-3 py-2 rounded-xl hover:bg-blue-700 transition-colors text-xs font-bold flex items-center justify-center gap-1">
           <i className="fa-solid fa-download"></i> Get
@@ -110,7 +133,7 @@ const Download: React.FC = () => {
       <div className="container mx-auto px-4">
         <div className="text-center mb-12">
           <h1 className="text-4xl font-black text-gray-800 mb-4">Download Center</h1>
-          <p className="text-gray-500 max-w-2xl mx-auto">Get the most popular software and applications for all your devices, safely and for free.</p>
+          <p className="text-gray-500 max-w-2xl mx-auto">Your one-stop destination for software, mobile apps, design assets, and learning resources.</p>
         </div>
 
         <div className="max-w-xl mx-auto mb-16">
@@ -122,7 +145,7 @@ const Download: React.FC = () => {
                 setSearchQuery(e.target.value);
                 setIsSearching(e.target.value !== '');
               }}
-              placeholder="Search for software (e.g. Chrome)..."
+              placeholder="Search for anything (Software, PDF, Fonts)..."
               className="w-full px-6 py-4 border-0 rounded-2xl focus:ring-2 focus:ring-blue-500 shadow-xl"
             />
             <i className="fa-solid fa-magnifying-glass absolute right-6 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
@@ -137,7 +160,7 @@ const Download: React.FC = () => {
                 {filteredItems.map(renderDownloadCard)}
               </div>
             ) : (
-              <div className="text-center py-20 text-gray-500">No software found matching "{searchQuery}"</div>
+              <div className="text-center py-20 text-gray-500">No results found matching "{searchQuery}"</div>
             )}
           </div>
         ) : (

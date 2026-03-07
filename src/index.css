@@ -1,0 +1,73 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-light: #f9fafb;
+  --bg-dark: #0f172a;
+  --text-light: #1f2937;
+  --text-dark: #f1f5f9;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-light);
+  color: var(--text-light);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* وضبط النصوص الافتراضية للوضع الفاتح */
+h1, h2, h3, h4, h5, h6 {
+  color: #1f2937;
+}
+
+/* حل جذري للوضع الليلي */
+body.dark-mode {
+  background-color: var(--bg-dark) !important;
+  color: var(--text-dark) !important;
+}
+
+body.dark-mode .page, 
+body.dark-mode .main-content,
+body.dark-mode .home-page {
+  background-color: var(--bg-dark) !important;
+}
+
+/* تحويل أي خلفية بيضاء إلى داكنة في الوضع الليلي فقط */
+body.dark-mode .bg-white {
+  background-color: #1e293b !important;
+}
+
+body.dark-mode .bg-gray-50,
+body.dark-mode .bg-gray-100,
+body.dark-mode .bg-gray-100\/50 {
+  background-color: #1e293b !important;
+}
+
+/* تعديل ألوان النصوص في الوضع الليلي فقط */
+body.dark-mode .text-gray-800,
+body.dark-mode .text-gray-900,
+body.dark-mode .text-dark,
+body.dark-mode h1, 
+body.dark-mode h2, 
+body.dark-mode h3 {
+  color: #ffffff !important;
+}
+
+body.dark-mode .text-gray-600,
+body.dark-mode .text-gray-500,
+body.dark-mode .text-gray-400,
+body.dark-mode .text-muted {
+  color: #94a3b8 !important;
+}
+
+/* الوضع الفاتح القسري لضمان ظهور النصوص */
+body:not(.dark-mode) .text-gray-800 { color: #1f2937 !important; }
+body:not(.dark-mode) .text-gray-400 { color: #6b7280 !important; }
+
+.hover-zoom {
+  transition: transform 0.3s ease;
+}
+.hover-zoom:hover {
+  transform: scale(1.05);
+}
