@@ -1,80 +1,54 @@
 import React from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 
-const Footer: React.FC = () => {
-  const location = useLocation();
-
-  if (location.pathname !== '/') {
-    return (
-      <div className="footer" style={{ padding: '20px 0', textAlign: 'center' }}>
-        <p className="copyright" style={{ margin: 0, borderTop: 'none' }}>&copy; 2023 Create By <span>SAQR</span></p>
-        <div style={{ marginTop: '10px' }}>
-          <Link to="/privacy-policy" style={{ color: '#b9b9b9', margin: '0 10px', fontSize: '13px' }}>Privacy Policy</Link>
-          <Link to="/terms-of-use" style={{ color: '#b9b9b9', margin: '0 10px', fontSize: '13px' }}>Terms of Use</Link>
+const Footer: React.FC = () => (
+  <footer className="bg-gray-900 text-gray-300 mt-0">
+    <div className="container mx-auto px-4 py-10 grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div>
+        <h3 className="text-white text-xl font-bold mb-3">SAQR World</h3>
+        <p className="text-sm leading-relaxed">
+          A small, honest library of trusted free resources for learning, reading,
+          AI tools and developer downloads.
+        </p>
+        <div className="flex space-x-4 mt-4">
+          <a href="https://github.com/saqr-515" target="_blank" rel="noopener noreferrer" aria-label="SAQR on GitHub" className="text-gray-300 hover:text-white text-xl">
+            <i className="fa-brands fa-github" aria-hidden="true"></i>
+          </a>
+          <a href="https://www.linkedin.com/in/mohammed-debes" target="_blank" rel="noopener noreferrer" aria-label="Mohammed Debes on LinkedIn" className="text-gray-300 hover:text-white text-xl">
+            <i className="fa-brands fa-linkedin" aria-hidden="true"></i>
+          </a>
+          <a href="https://www.instagram.com/saqr1eng/" target="_blank" rel="noopener noreferrer" aria-label="SAQR on Instagram" className="text-gray-300 hover:text-white text-xl">
+            <i className="fa-brands fa-instagram" aria-hidden="true"></i>
+          </a>
         </div>
       </div>
-    );
-  }
-
-  return (
-    <div className="footer">
-      <div className="container">
-        <div className="box">
-          <h3>SAQR</h3>
-          <ul className="social">
-            <li>
-              {/* eslint-disable-next-line jsx-a11y/anchor-is-valid */}
-              <a href="#" className="facebook">
-                <i className="fab fa-facebook-f"></i>
-              </a>
-            </li>
-            <li>
-              {/* eslint-disable-next-line jsx-a11y/anchor-is-valid */}
-              <a href="#" className="twitter">
-                <i className="fab fa-twitter"></i>
-              </a>
-            </li>
-            <li>
-              {/* eslint-disable-next-line jsx-a11y/anchor-is-valid */}
-              <a href="#" className="youtube">
-                <i className="fab fa-youtube"></i>
-              </a>
-            </li>
-          </ul>
-          <p className="text">Your gateway to knowledge in Tech, Books, and Religious Sciences. Explore, Learn, and Grow with SAQR World.</p>
-        </div>
-        <div className="box">
-          <ul className="links">
-            <li><Link to="/education">Education</Link></li>
-            <li><Link to="/books">Books Library</Link></li>
-            <li><Link to="/religious-sciences">Religious Sciences</Link></li>
-            <li><Link to="/ai-tools">AI Tools</Link></li>
-            <li><Link to="/about-arabic">About Arabic</Link></li>
-            <li><Link to="/about-us">About Us</Link></li>
-            <li><Link to="/contact-us">Contact Us</Link></li>
-          </ul>
-        </div>
-        <div className="box">
-          <div className="line">
-            <i className="fas fa-map-marker-alt fa-fw"></i>
-            <div className="info">Palestine, Gaza</div>
-          </div>
-          <div className="line">
-            <i className="fas fa-clock fa-fw"></i>
-            <div className="info">Business Hours: From 10:00 To 18:00</div>
-          </div>
-          <div className="line">
-            <i className="fas fa-phone-volume fa-fw"></i>
-            <div className="info">
-              <span>+972598765432</span>
-              <span>+970598765432</span>
-            </div>
-          </div>
-        </div>
-      </div>
-      <p className="copyright">&copy; 2023 Create By <span>SAQR</span></p>
+      <nav aria-label="Footer">
+        <h3 className="text-white font-bold mb-3">Sections</h3>
+        <ul className="space-y-2 text-sm list-none p-0">
+          <li><Link to="/education" className="text-gray-300 hover:text-white no-underline">Education</Link></li>
+          <li><Link to="/books" className="text-gray-300 hover:text-white no-underline">Books &amp; Reading</Link></li>
+          <li><Link to="/ai-tools" className="text-gray-300 hover:text-white no-underline">AI Tools</Link></li>
+          <li><Link to="/downloads" className="text-gray-300 hover:text-white no-underline">Developer Downloads</Link></li>
+        </ul>
+      </nav>
+      <nav aria-label="About">
+        <h3 className="text-white font-bold mb-3">About</h3>
+        <ul className="space-y-2 text-sm list-none p-0">
+          <li><Link to="/about-us" className="text-gray-300 hover:text-white no-underline">About Us</Link></li>
+          <li><Link to="/contact-us" className="text-gray-300 hover:text-white no-underline">Contact</Link></li>
+          <li><Link to="/privacy-policy" className="text-gray-300 hover:text-white no-underline">Privacy Policy</Link></li>
+          <li><Link to="/terms-of-use" className="text-gray-300 hover:text-white no-underline">Terms of Use</Link></li>
+        </ul>
+        <p className="text-sm mt-4">
+          <i className="fa-solid fa-location-dot mr-1" aria-hidden="true"></i>
+          Gaza, Palestine
+        </p>
+      </nav>
     </div>
-  );
-};
+    <p className="text-center text-sm text-gray-400 border-t border-gray-800 py-4 m-0">
+      © {new Date().getFullYear()} SAQR World · Created by Mohammed (SAQR)
+    </p>
+  </footer>
+);
 
 export default Footer;
